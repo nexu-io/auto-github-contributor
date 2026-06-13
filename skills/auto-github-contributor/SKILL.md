@@ -154,6 +154,14 @@ Fill `templates/TODO.template.md` → `$WORKDIR/.auto-pr/TODO.md`, then create o
 
 ### Step 8 — TDD dev-loop (per todo)
 
+Before the first red/green run in a new repo, inspect the resolved runtime plan:
+
+```bash
+bash "$SKILL_DIR/scripts/dev-loop-check.sh" --phase green --workdir "$WORKDIR" --print-plan
+```
+
+Use the printed `ECOSYSTEM` and command lines to catch obviously wrong defaults before executing repo commands. Override with `AGC_INSTALL_CMD`, `AGC_LINT_CMD`, `AGC_TYPECHECK_CMD`, `AGC_TEST_CMD`, or `AGC_BUILD_CMD` when the target repo needs a custom lifecycle.
+
 1. **Red**: write/update the failing test.
 2. ```bash
    bash "$SKILL_DIR/scripts/dev-loop-check.sh" --phase red --workdir "$WORKDIR"

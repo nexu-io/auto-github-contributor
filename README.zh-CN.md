@@ -93,7 +93,7 @@ cp -R /tmp/auto-github-contributor/skills/auto-github-contributor .claude/skills
 | `AGC_WORK_ROOT` | `$HOME/auto-gh-contrib-work` | 克隆工作区根目录 |
 | `AGC_LABELS` | `good first issue,help wanted,documentation,good-first-issue` | 搜索 issue 用的标签 |
 | `AGC_ISSUE_LIMIT` | `30` | 每个标签最多拉多少条 |
-| `AGC_INSTALL_CMD` / `AGC_LINT_CMD` / `AGC_TYPECHECK_CMD` / `AGC_TEST_CMD` / `AGC_BUILD_CMD` | pnpm 风格 | dev-loop 兜底命令（lockfile 识别会覆盖它们） |
+| `AGC_INSTALL_CMD` / `AGC_LINT_CMD` / `AGC_TYPECHECK_CMD` / `AGC_TEST_CMD` / `AGC_BUILD_CMD` | pnpm 风格 | 覆盖 dev-loop 命令。未显式覆盖时，`dev-loop-check.sh` 会识别 JavaScript、Python、Go、Rust 约定。 |
 | `AGC_DEV_URL` | `http://localhost:5173` | 浏览器可视化校验的 URL |
 
 ## 如何测试
@@ -128,6 +128,10 @@ bash -n "$SKILL_DIR/setup-workspace.sh"
 bash -n "$SKILL_DIR/dev-loop-check.sh"
 bash -n "$SKILL_DIR/create-pr.sh"
 bash -n "$SKILL_DIR/browser-verify.sh"
+
+# 5. 在执行仓库命令前打印 dev-loop 计划
+bash "$SKILL_DIR/dev-loop-check.sh" --phase green --workdir . --print-plan
+# 预期: KEY=VAL 行，包含 ECOSYSTEM 和解析出的生命周期命令
 ```
 
 ### Layer 2 —— slash 命令 + skill 装载
@@ -167,7 +171,7 @@ skills/auto-github-contributor/
     fetch-issues.sh                 # 按标签发现 + 排序 issue
     scan-quick-wins.sh              # typo / 缺测试 / i18n / TODO 扫描
     setup-workspace.sh              # 克隆 + 创建功能分支
-    dev-loop-check.sh               # red/green/final 阶段，识别 lockfile
+    dev-loop-check.sh               # red/green/final 阶段，识别 runtime
     browser-verify.sh               # 浏览器可视化验证（stub）
     create-pr.sh                    # commit/push/开 PR/渲染正文
   templates/
@@ -188,7 +192,7 @@ skills/auto-github-contributor/
    - 缺 JSDoc 的 public API
    - package.json 里过时的依赖版本 pin
 2. **浏览器验证后端** —— `browser-verify.sh` 目前是有意保留的 stub。接上 Playwright / Puppeteer / chrome-devtools MCP 后端，让 UI 改动在开 PR 前先截一张图。
-3. **多语言/框架 dev-loop** —— `dev-loop-check.sh` 当前只识别 JS 包管理器。欢迎加 Python（`uv` / `poetry` / `pip`）、Go、Rust 等。
+3. **多语言/框架 dev-loop** —— `dev-loop-check.sh` 会识别 JavaScript、Python（`uv` / `poetry` / `pip`）、Go、Rust 约定。欢迎继续扩展更多生态，或细化框架级命令发现。
 4. **成本估算器** —— 挑选列表里的成本数字目前只是经验拍的。更靠谱的算法（按 token 加权的文件大小 × 动作类型）能帮用户更有信心地选。
 
 ### 贡献约定

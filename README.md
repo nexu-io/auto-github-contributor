@@ -93,7 +93,7 @@ Override defaults via env vars before launching Claude Code (or export them in y
 | `AGC_WORK_ROOT` | `$HOME/auto-gh-contrib-work` | Where workdirs get cloned |
 | `AGC_LABELS` | `good first issue,help wanted,documentation,good-first-issue` | Issue labels to search |
 | `AGC_ISSUE_LIMIT` | `30` | Max issues per label |
-| `AGC_INSTALL_CMD` / `AGC_LINT_CMD` / `AGC_TYPECHECK_CMD` / `AGC_TEST_CMD` / `AGC_BUILD_CMD` | pnpm-flavored | Fallback dev-loop commands (overridden by lockfile detection) |
+| `AGC_INSTALL_CMD` / `AGC_LINT_CMD` / `AGC_TYPECHECK_CMD` / `AGC_TEST_CMD` / `AGC_BUILD_CMD` | pnpm-flavored | Override dev-loop commands. Without overrides, `dev-loop-check.sh` detects JavaScript, Python, Go, and Rust conventions. |
 | `AGC_DEV_URL` | `http://localhost:5173` | URL for browser-verify stub |
 
 ## How to test
@@ -128,6 +128,10 @@ bash -n "$SKILL_DIR/setup-workspace.sh"
 bash -n "$SKILL_DIR/dev-loop-check.sh"
 bash -n "$SKILL_DIR/create-pr.sh"
 bash -n "$SKILL_DIR/browser-verify.sh"
+
+# 5. Print the dev-loop plan before executing repo commands
+bash "$SKILL_DIR/dev-loop-check.sh" --phase green --workdir . --print-plan
+# expect: KEY=VAL lines including ECOSYSTEM and the resolved lifecycle commands
 ```
 
 ### Layer 2 — Slash command + skill loading
@@ -167,7 +171,7 @@ skills/auto-github-contributor/
     fetch-issues.sh                 # label-based issue discovery + ranking
     scan-quick-wins.sh              # typo / missing-test / i18n / TODO scanner
     setup-workspace.sh              # clone + feature branch
-    dev-loop-check.sh               # red/green/final phases, lockfile-aware
+    dev-loop-check.sh               # red/green/final phases, runtime-aware
     browser-verify.sh               # visual-verification stub
     create-pr.sh                    # commit, push, open PR, render body
   templates/
@@ -188,7 +192,7 @@ Contributions welcome. The most valuable additions right now:
    - missing JSDoc on public APIs
    - outdated dependency pins in a package.json section
 2. **Browser-verify backend** — `browser-verify.sh` is a deliberate stub. Wire up a Playwright / Puppeteer / chrome-devtools MCP backend so UI changes get screenshotted before the PR.
-3. **Language/framework dev-loops** — `dev-loop-check.sh` currently detects JS package managers. Add Python (`uv`/`poetry`/`pip`), Go, Rust, etc.
+3. **Language/framework dev-loops** — `dev-loop-check.sh` detects JavaScript, Python (`uv`/`poetry`/`pip`), Go, and Rust conventions. Add more ecosystems or tighten framework-specific command discovery.
 4. **Cost estimator** — the picklist cost numbers are hand-waved rules of thumb. A smarter estimator (token-weighted file size × action kind) would help users pick more confidently.
 
 ### Guidelines
