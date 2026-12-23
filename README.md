@@ -2,6 +2,9 @@
 
 # auto-github-contributor
 
+> [!TIP]
+> Built by **[OpenDesign](https://open-design.ai/studio?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=agc_top_en)** — try our browser-based AI design, video & game studio with zero local setup.
+
 ![auto-github-contributor](./assets/cover_en.png)
 
 A Claude Code skill + slash command that takes any GitHub repo and drives a full OSS contribution pipeline end-to-end: discover a quick-win candidate (labeled issues + repo scan), run a TDD dev-loop until lint/typecheck/tests all pass, then open a PR via `gh` and print the URL.
