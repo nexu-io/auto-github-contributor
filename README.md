@@ -3,7 +3,7 @@
 # auto-github-contributor
 
 > [!TIP]
-> Built by **[OpenDesign](https://open-design.ai/studio?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=agc_top_en)** — try our browser-based AI design, video & game studio with zero local setup.
+> Built by **[OpenDesign](https://open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=agc_top_en)** — try our browser-based AI design, video & game studio with zero local setup.
 
 ![auto-github-contributor](./assets/cover_en.png)
 

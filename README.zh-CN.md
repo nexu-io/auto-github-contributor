@@ -3,7 +3,7 @@
 # auto-github-contributor
 
 > [!TIP]
-> 由 **[OpenDesign](https://open-design.ai/studio?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=agc_top_zh)** 团队开源 — 欢迎直接在浏览器体验我们的云端 AI 设计、视频与游戏工作台，零本地配置。
+> 由 **[OpenDesign](https://open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=agc_top_zh)** 团队开源 — 欢迎直接在浏览器体验我们的云端 AI 设计、视频与游戏工作台，零本地配置。
 
 ![auto-github-contributor](./assets/cover_zh.png)
 
